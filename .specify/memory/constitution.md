@@ -1,55 +1,58 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+- Version change: none -> 1.0.0
+- List of modified principles:
+  - PRINCIPLE_1: Library-First Logic (New)
+  - PRINCIPLE_2: CLI-Driven Interface (New)
+  - PRINCIPLE_3: Persistence-Agnostic (New)
+  - PRINCIPLE_4: SDD Disciplines (New)
+  - PRINCIPLE_5: Observability & Simplicity (New)
+- Added sections: Core Principles, Technical Standards, Development Workflow
+- Removed sections: N/A
+- Templates requiring updates (✅ updated):
+  - D:\Todo_console_app\.specify\templates\plan-template.md ✅
+  - D:\Todo_console_app\.specify\templates\spec-template.md ✅
+  - D:\Todo_console_app\.specify\templates\tasks-template.md ✅
+- Follow-up TODOs: none
+-->
+# Todo Console App Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Library-First Logic
+The core "Todo" logic must reside in a standalone, framework-agnostic library. The application's business rules (adding, listing, deleting todos) must be independently testable without requiring a CLI or file system.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. CLI-Driven Interface
+The primary interface for Phase I is a command-line interface. Interaction follows the standard Unix pattern: stdin/args for input, stdout for successful results, and stderr for errors. Human-readable text is the default output format.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Persistence-Agnostic
+While Phase I use in-memory storage, the architecture must allow for trivial swapping to a file-based or database-backed storage in Phase II. Use dependency injection or interface patterns to decouple business logic from storage implementations.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. SDD Disciplines
+Spec-Driven Development is non-negotiable. No code shall be written before a specification, architectural plan, and task list (with test cases) are verified. Every user interaction must be captured in a PHR.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Observability & Simplicity
+The codebase must remain simple (YAGNI). Errors must be descriptive and actionable. Use structured approaches to logging and error codes to ensure the application is easy to debug.
 
-### [PRINCIPLE_6_NAME]
+## Technical Standards
 
+- **Language**: Python 3.13
+- **Imports**: Use explicit package-relative or absolute imports (e.g., `from src.todo...`) ensuring compatibility with `python -m src.todo`.
+- **Testing**: Pytest for unit and integration tests.
+- **Code Style**: PEP 8 compliance.
+- **Documentation**: Inline docstrings and Markdown-based SDD artifacts.
 
-[PRINCIPLE__DESCRIPTION]
+## Development Workflow
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
-
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+1. **Clarify**: Respond to user intent with clarifying questions.
+2. **Specify**: Author the feature specification.
+3. **Plan**: Design the architecture and record ADRs if needed.
+4. **Task**: Breakdown work into testable tasks.
+5. **Implement**: Execute tasks using Red-Green-Refactor.
+6. **Record**: Generate PHRs for every cycle.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes all other development practices in this project. Amendments require a version bump and updates to all dependent SDD templates (`.specify/templates/`). Compliance is verified during every task cycle.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.1.0 | **Ratified**: 2026-01-01 | **Last Amended**: 2026-01-01

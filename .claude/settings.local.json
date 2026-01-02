@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(set PYTHONPATH=%PYTHONPATH%)",
+      "Bash(D:Todo_console_appsrc)",
+      "Bash(pytest:*)",
+      "Bash(python:*)",
+      "Bash(dir:*)",
+      "Skill(sp.specify)",
+      "Bash(powershell -ExecutionPolicy Bypass -File .specify/scripts/powershell/create-new-feature.ps1 -Json \"{\"\"feature_description\"\": \"\"Fix Phase-I in-memory persistence issue by adding an interactive shell command to allow sequential task operations in a single process session.\"\"}\" -Number 1 -ShortName \"fix-inmemory-persistence\" \"Fix Phase-I in-memory persistence issue with interactive shell\")",
+      "Bash(mkdir:*)",
+      "Bash(powershell -ExecutionPolicy Bypass -File .specify/scripts/bash/create-phr.sh --title \"author-interactive-shell-spec\" --stage spec --feature 001-fix-inmemory-persistence --json)"
+    ]
+  }
+}
